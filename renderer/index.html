@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <span class="logo">🍅 番茄钟</span>
+    <div class="header-actions">
+      <button id="btnAlwaysOnTop" class="icon-btn" title="窗口置顶">📌</button>
+      <button id="btnSettings" class="icon-btn" title="设置">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Main Timer -->
+  <main class="timer-container">
+    <!-- Phase label -->
+    <div id="phaseLabel" class="phase-label">就绪</div>
+
+    <!-- Circular progress ring -->
+    <div class="progress-ring-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+        <circle id="progressRing" class="progress-ring-fill" cx="100" cy="100" r="90" />
+      </svg>
+      <div class="timer-display">
+        <span id="timerText" class="timer-text">25:00</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="btnStart" class="btn btn-primary">开始</button>
+      <button id="btnPause" class="btn btn-secondary" disabled>暂停</button>
+      <button id="btnReset" class="btn btn-outline">重置</button>
+    </div>
+
+    <!-- Session progress dots -->
+    <div class="session-info">
+      <div class="session-dots" id="sessionDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="session-text" id="sessionText">第 1 轮</span>
+    </div>
+
+    <!-- Completed count -->
+    <div class="completed-info" id="completedInfo">
+      今日完成: <strong>0</strong> 个 🍅
+    </div>
+  </main>
+
+  <!-- Settings Overlay -->
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="settings-panel">
+      <h2>设置</h2>
+
+      <div class="setting-row">
+        <label>工作时长（分钟）</label>
+        <input type="number" id="setWorkDuration" min="1" max="120" value="25">
+      </div>
+
+      <div class="setting-row">
+        <label>短休时长（分钟）</label>
+        <input type="number" id="setShortBreak" min="1" max="30" value="5">
+      </div>
+
+      <div class="setting-row">
+        <label>长休时长（分钟）</label>
+        <input type="number" id="setLongBreak" min="1" max="60" value="15">
+      </div>
+
+      <div class="setting-row">
+        <label>长休间隔（轮数）</label>
+        <input type="number" id="setLongBreakInterval" min="1" max="10" value="4">
+      </div>
+
+      <div class="setting-row">
+        <label>
+          <input type="checkbox" id="setAutoStart" checked>
+          自动开始下一阶段
+        </label>
+      </div>
+
+      <div class="setting-actions">
+        <button id="btnSaveSettings" class="btn btn-primary">保存</button>
+        <button id="btnCloseSettings" class="btn btn-outline">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
